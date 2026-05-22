@@ -249,26 +249,26 @@
   padding: 4px 12px;
   border-radius: 6px;
   font-size: 13px;
-  font-weight: 400;
-  background: #f0f0f0;
-  color: #333;
-  border: 1px solid #e0e0e0;
-  transition: background 0.15s, transform 0.15s;
+  font-weight: 500;
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+  transition: filter 0.15s, transform 0.15s;
 }
 
 .hobby-item:hover {
-  background: #e5e5e5;
+  filter: brightness(0.94);
   transform: translateY(-1px);
 }
 
 .profile-card.dark .hobby-item {
-  background: #242424;
-  color: #bbb;
-  border-color: #333;
+  background: #1e3a5f;
+  color: #93c5fd;
+  border-color: #1d4ed8;
 }
 
 .profile-card.dark .hobby-item:hover {
-  background: #2c2c2c;
+  filter: brightness(1.15);
 }
 
 /* ===== LIKE SECTION ===== */
