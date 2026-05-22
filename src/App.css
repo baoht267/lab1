@@ -1,0 +1,344 @@
+/* ===== WRAPPER ===== */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.app-wrapper.light {
+  background: #f5f5f5;
+  color: #111;
+}
+
+.app-wrapper.dark {
+  background: #111;
+  color: #e5e5e5;
+}
+
+/* ===== DARK MODE BUTTON ===== */
+.dark-mode-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  z-index: 100;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app-wrapper.light .dark-mode-btn {
+  background: #111;
+  color: #fff;
+  border: none;
+}
+
+.app-wrapper.dark .dark-mode-btn {
+  background: #222;
+  color: #e5e5e5;
+  border: 1px solid #333;
+}
+
+.dark-mode-btn:hover {
+  opacity: 0.85;
+}
+
+/* ===== PROFILE CARD ===== */
+.profile-card {
+  background: #fff;
+  color: #111;
+  border-radius: 16px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s;
+  border: 1px solid #e5e5e5;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.profile-card.dark {
+  background: #1a1a1a;
+  color: #e5e5e5;
+  border-color: #2a2a2a;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+.profile-card.dark:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== AVATAR ===== */
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+/* ===== NAME & INFO ===== */
+.student-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.info-list {
+  margin-bottom: 20px;
+}
+
+.info-list p {
+  font-size: 14px;
+  margin: 5px 0;
+  line-height: 1.6;
+}
+
+.label {
+  font-weight: 600;
+  color: #888;
+}
+
+.profile-card.dark .label {
+  color: #555;
+}
+
+/* ===== STATUS BADGE ===== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  border: 1px solid transparent;
+}
+
+.status-badge.online {
+  background: #f0faf4;
+  color: #1a7a40;
+  border-color: #c6e9d4;
+}
+
+.status-badge.offline {
+  background: #fdf2f2;
+  color: #a02020;
+  border-color: #f0c6c6;
+}
+
+.profile-card.dark .status-badge.online {
+  background: #0e2318;
+  color: #5cb87a;
+  border-color: #1c4030;
+}
+
+.profile-card.dark .status-badge.offline {
+  background: #220e0e;
+  color: #c97070;
+  border-color: #3d1a1a;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.status-badge.online .status-dot { background: #2a9a50; }
+.status-badge.offline .status-dot { background: #cc3333; }
+
+/* ===== TOGGLE BUTTON ===== */
+.toggle-btn {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 24px;
+  transition: background 0.2s, transform 0.15s;
+  border: 1px solid transparent;
+}
+
+.toggle-btn.btn-offline {
+  background: #fdf2f2;
+  color: #a02020;
+  border-color: #f0c6c6;
+}
+
+.toggle-btn.btn-offline:hover {
+  background: #f9e5e5;
+  transform: translateY(-1px);
+}
+
+.toggle-btn.btn-online {
+  background: #f0faf4;
+  color: #1a7a40;
+  border-color: #c6e9d4;
+}
+
+.toggle-btn.btn-online:hover {
+  background: #e2f5ea;
+  transform: translateY(-1px);
+}
+
+.profile-card.dark .toggle-btn.btn-offline {
+  background: #220e0e;
+  color: #c97070;
+  border-color: #3d1a1a;
+}
+
+.profile-card.dark .toggle-btn.btn-offline:hover {
+  background: #2e1010;
+}
+
+.profile-card.dark .toggle-btn.btn-online {
+  background: #0e2318;
+  color: #5cb87a;
+  border-color: #1c4030;
+}
+
+.profile-card.dark .toggle-btn.btn-online:hover {
+  background: #122d20;
+}
+
+/* ===== HOBBIES ===== */
+.hobbies-section {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.hobbies-section h2 {
+  font-size: 11px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+}
+
+.profile-card.dark .hobbies-section h2 {
+  color: #555;
+}
+
+.hobbies-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hobby-item {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #e0e0e0;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.hobby-item:hover {
+  background: #e5e5e5;
+  transform: translateY(-1px);
+}
+
+.profile-card.dark .hobby-item {
+  background: #242424;
+  color: #bbb;
+  border-color: #333;
+}
+
+.profile-card.dark .hobby-item:hover {
+  background: #2c2c2c;
+}
+
+/* ===== LIKE SECTION ===== */
+.like-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.profile-card.dark .like-section {
+  border-top-color: #2a2a2a;
+}
+
+.like-btn {
+  padding: 9px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #2563eb;
+  color: #fff;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.like-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.like-btn:active {
+  transform: scale(0.97);
+}
+
+.profile-card.dark .like-btn {
+  background: #2563eb;
+  color: #fff;
+}
+
+.profile-card.dark .like-btn:hover {
+  background: #1d4ed8;
+}
+
+.like-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  min-width: 60px;
+  text-align: left;
+}
+
+.profile-card.dark .like-count {
+  color: #555;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .profile-card {
+    padding: 28px 20px;
+  }
+
+  .student-name {
+    font-size: 20px;
+  }
+
+  .dark-mode-btn {
+    top: 12px;
+    right: 12px;
+  }
+}
