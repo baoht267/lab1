@@ -9,12 +9,12 @@
   transition: background 0.3s, color 0.3s;
 }
 
-.app-wrapper.light {
+.app-wrapper--light {
   background: #f5f5f5;
   color: #111;
 }
 
-.app-wrapper.dark {
+.app-wrapper--dark {
   background: #111;
   color: #e5e5e5;
 }
@@ -33,13 +33,13 @@
   transition: background 0.2s, color 0.2s;
 }
 
-.app-wrapper.light .dark-mode-btn {
+.app-wrapper--light .dark-mode-btn {
   background: #111;
   color: #fff;
   border: none;
 }
 
-.app-wrapper.dark .dark-mode-btn {
+.app-wrapper--dark .dark-mode-btn {
   background: #222;
   color: #e5e5e5;
   border: 1px solid #333;
@@ -68,19 +68,19 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
-.profile-card.dark {
+.profile-card--dark {
   background: #1a1a1a;
   color: #e5e5e5;
   border-color: #2a2a2a;
   box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
 }
 
-.profile-card.dark:hover {
+.profile-card--dark:hover {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 /* ===== AVATAR ===== */
-.avatar {
+.profile-card__avatar {
   width: 88px;
   height: 88px;
   border-radius: 50%;
@@ -90,28 +90,33 @@
 }
 
 /* ===== NAME & INFO ===== */
-.student-name {
+.profile-card__name {
   font-size: 22px;
   font-weight: 700;
   margin: 0 0 14px;
 }
 
-.info-list {
+.profile-card__info-list {
   margin-bottom: 20px;
 }
 
-.info-list p {
+.profile-card__info-item {
   font-size: 14px;
   margin: 5px 0;
   line-height: 1.6;
 }
 
-.label {
+.profile-card__info-label {
   font-weight: 600;
   color: #888;
+  margin-right: 6px;
 }
 
-.profile-card.dark .label {
+.profile-card__info-value {
+  color: inherit;
+}
+
+.profile-card--dark .profile-card__info-label {
   color: #555;
 }
 
@@ -128,38 +133,38 @@
   border: 1px solid transparent;
 }
 
-.status-badge.online {
+.status-badge--online {
   background: #f0faf4;
   color: #1a7a40;
   border-color: #c6e9d4;
 }
 
-.status-badge.offline {
+.status-badge--offline {
   background: #fdf2f2;
   color: #a02020;
   border-color: #f0c6c6;
 }
 
-.profile-card.dark .status-badge.online {
+.profile-card--dark .status-badge--online {
   background: #0e2318;
   color: #5cb87a;
   border-color: #1c4030;
 }
 
-.profile-card.dark .status-badge.offline {
+.profile-card--dark .status-badge--offline {
   background: #220e0e;
   color: #c97070;
   border-color: #3d1a1a;
 }
 
-.status-dot {
+.status-badge__dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
 }
 
-.status-badge.online .status-dot { background: #2a9a50; }
-.status-badge.offline .status-dot { background: #cc3333; }
+.status-badge--online .status-badge__dot { background: #2a9a50; }
+.status-badge--offline .status-badge__dot { background: #cc3333; }
 
 /* ===== TOGGLE BUTTON ===== */
 .toggle-btn {
@@ -175,45 +180,45 @@
   border: 1px solid transparent;
 }
 
-.toggle-btn.btn-offline {
+.toggle-btn--offline {
   background: #fdf2f2;
   color: #a02020;
   border-color: #f0c6c6;
 }
 
-.toggle-btn.btn-offline:hover {
+.toggle-btn--offline:hover {
   background: #f9e5e5;
   transform: translateY(-1px);
 }
 
-.toggle-btn.btn-online {
+.toggle-btn--online {
   background: #f0faf4;
   color: #1a7a40;
   border-color: #c6e9d4;
 }
 
-.toggle-btn.btn-online:hover {
+.toggle-btn--online:hover {
   background: #e2f5ea;
   transform: translateY(-1px);
 }
 
-.profile-card.dark .toggle-btn.btn-offline {
+.profile-card--dark .toggle-btn--offline {
   background: #220e0e;
   color: #c97070;
   border-color: #3d1a1a;
 }
 
-.profile-card.dark .toggle-btn.btn-offline:hover {
+.profile-card--dark .toggle-btn--offline:hover {
   background: #2e1010;
 }
 
-.profile-card.dark .toggle-btn.btn-online {
+.profile-card--dark .toggle-btn--online {
   background: #0e2318;
   color: #5cb87a;
   border-color: #1c4030;
 }
 
-.profile-card.dark .toggle-btn.btn-online:hover {
+.profile-card--dark .toggle-btn--online:hover {
   background: #122d20;
 }
 
@@ -223,7 +228,7 @@
   margin-bottom: 24px;
 }
 
-.hobbies-section h2 {
+.hobbies-section__title {
   font-size: 11px;
   font-weight: 600;
   margin: 0 0 10px;
@@ -232,11 +237,11 @@
   color: #888;
 }
 
-.profile-card.dark .hobbies-section h2 {
+.profile-card--dark .hobbies-section__title {
   color: #555;
 }
 
-.hobbies-list {
+.hobbies-section__list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -245,7 +250,7 @@
   gap: 6px;
 }
 
-.hobby-item {
+.hobbies-section__item {
   padding: 4px 12px;
   border-radius: 6px;
   font-size: 13px;
@@ -256,18 +261,18 @@
   transition: filter 0.15s, transform 0.15s;
 }
 
-.hobby-item:hover {
+.hobbies-section__item:hover {
   filter: brightness(0.94);
   transform: translateY(-1px);
 }
 
-.profile-card.dark .hobby-item {
+.profile-card--dark .hobbies-section__item {
   background: #1e3a5f;
   color: #93c5fd;
   border-color: #1d4ed8;
 }
 
-.profile-card.dark .hobby-item:hover {
+.profile-card--dark .hobbies-section__item:hover {
   filter: brightness(1.15);
 }
 
@@ -281,11 +286,11 @@
   border-top: 1px solid #e5e5e5;
 }
 
-.profile-card.dark .like-section {
+.profile-card--dark .like-section {
   border-top-color: #2a2a2a;
 }
 
-.like-btn {
+.like-section__button {
   padding: 9px 24px;
   border: none;
   border-radius: 8px;
@@ -297,25 +302,25 @@
   transition: background 0.15s, transform 0.15s;
 }
 
-.like-btn:hover {
+.like-section__button:hover {
   background: #1d4ed8;
   transform: translateY(-1px);
 }
 
-.like-btn:active {
+.like-section__button:active {
   transform: scale(0.97);
 }
 
-.profile-card.dark .like-btn {
+.profile-card--dark .like-section__button {
   background: #2563eb;
   color: #fff;
 }
 
-.profile-card.dark .like-btn:hover {
+.profile-card--dark .like-section__button:hover {
   background: #1d4ed8;
 }
 
-.like-count {
+.like-section__count {
   font-size: 14px;
   font-weight: 500;
   color: #888;
@@ -323,7 +328,7 @@
   text-align: left;
 }
 
-.profile-card.dark .like-count {
+.profile-card--dark .like-section__count {
   color: #555;
 }
 
@@ -333,7 +338,7 @@
     padding: 28px 20px;
   }
 
-  .student-name {
+  .profile-card__name {
     font-size: 20px;
   }
 
